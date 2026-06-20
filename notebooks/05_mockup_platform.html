@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>peru-nowcast.pe — Mockup wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f5f7; color: #1f2937; }
+
+  header {
+    background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 18px 32px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { font-size: 22px; font-weight: 600; }
+  header h1 .dot { color: #fbbf24; }
+  header nav a { color: white; margin-left: 22px; text-decoration: none; font-size: 14px; opacity: 0.9; }
+  header nav a:hover { opacity: 1; border-bottom: 2px solid #fbbf24; }
+
+  .banner {
+    background: white;
+    padding: 14px 32px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner-left { font-size: 14px; color: #6b7280; }
+  .banner-right { font-size: 13px; color: #6b7280; }
+  .banner-right .live { color: #10b981; font-weight: 600; }
+
+  main { display: grid; grid-template-columns: 280px 1fr 320px; gap: 18px; padding: 18px 32px; min-height: 80vh; }
+
+  aside.controls {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  aside.controls h2 { font-size: 13px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.08em; margin-bottom: 14px; }
+  aside.controls .group { margin-bottom: 18px; }
+  aside.controls label { display: block; font-size: 12px; color: #374151; margin-bottom: 4px; font-weight: 500; }
+  aside.controls select, aside.controls input { width: 100%; padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; background: white; }
+  .timeline { width: 100%; }
+  .download-block { background: #f9fafb; border-radius: 6px; padding: 10px; }
+  .download-block button { background: #1e3a8a; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 6px; }
+  .download-block button:hover { background: #2563eb; }
+
+  .map-area {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    position: relative;
+    min-height: 600px;
+  }
+  .map-placeholder {
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(120deg, rgba(255,235,205,0.6), rgba(255,165,80,0.6)),
+      radial-gradient(circle at 30% 40%, #e74c3c 0%, transparent 35%),
+      radial-gradient(circle at 70% 60%, #c0392b 0%, transparent 40%),
+      radial-gradient(circle at 45% 65%, #f39c12 0%, transparent 35%),
+      radial-gradient(circle at 60% 30%, #27ae60 0%, transparent 30%);
+    background-color: #e8efe5;
+    min-height: 600px;
+    position: relative;
+  }
+  .map-attribution {
+    position: absolute; bottom: 8px; right: 12px; background: rgba(255,255,255,0.85);
+    padding: 3px 8px; border-radius: 4px; font-size: 10px; color: #6b7280;
+  }
+  .map-overlay {
+    position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.95);
+    padding: 10px 14px; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
+  .map-overlay h3 { font-size: 14px; margin-bottom: 6px; }
+  .legend-row { display: flex; align-items: center; font-size: 11px; margin-bottom: 2px; }
+  .legend-box { width: 16px; height: 12px; margin-right: 6px; }
+
+  aside.details {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  aside.details h2 { font-size: 13px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .selected-block { background: #f3f4f6; border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+  .selected-block h3 { font-size: 18px; color: #1f2937; margin-bottom: 4px; }
+  .selected-block .ubigeo { font-size: 12px; color: #6b7280; font-family: monospace; }
+  .stat-card { background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+  .stat-card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-card .value { font-size: 22px; font-weight: 600; color: #1f2937; margin: 4px 0; }
+  .stat-card .ci { font-size: 11px; color: #6b7280; }
+  .stat-card.warning .value { color: #dc2626; }
+  .stat-card.good .value { color: #059669; }
+
+  footer { text-align: center; padding: 20px; color: #6b7280; font-size: 12px; border-top: 1px solid #e5e7eb; background: white; }
+  footer a { color: #2563eb; text-decoration: none; }
+
+  .mockup-tag {
+    position: fixed; top: 14px; right: 14px; background: #fbbf24; color: #78350f;
+    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+  <div class="mockup-tag">MOCKUP · Wireframe del entregable final</div>
+
+  <header>
+    <h1>peru-nowcast<span class="dot">.</span>pe</h1>
+    <nav>
+      <a>Mapa</a>
+      <a>Descargas</a>
+      <a>Metodología</a>
+      <a>API</a>
+      <a>Publicaciones</a>
+      <a>Acerca de</a>
+    </nav>
+  </header>
+
+  <div class="banner">
+    <div class="banner-left">
+      Pobreza monetaria y multidimensional a nivel de manzana — actualizada mensualmente
+    </div>
+    <div class="banner-right">
+      <span class="live">● EN VIVO</span> · Último mapa: <strong>mayo 2028</strong> · Próxima actualización: 15 jun
+    </div>
+  </div>
+
+  <main>
+    <aside class="controls">
+      <h2>Filtros</h2>
+
+      <div class="group">
+        <label>Indicador</label>
+        <select>
+          <option>Pobreza monetaria (FGT0)</option>
+          <option>Brecha de pobreza (FGT1)</option>
+          <option>Severidad (FGT2)</option>
+          <option>IPM Alkire-Foster</option>
+          <option>IPM — dimensión Educación</option>
+          <option>IPM — dimensión Salud</option>
+          <option>IPM — dimensión Vivienda</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label>Resolución</label>
+        <select>
+          <option>Manzana / centro poblado</option>
+          <option>Distrital</option>
+          <option>Provincial</option>
+          <option>Departamental</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label>Período (mes-año)</label>
+        <input type="month" value="2028-05" class="timeline">
+      </div>
+
+      <div class="group">
+        <label>Mostrar incertidumbre</label>
+        <select>
+          <option>Punto estimado</option>
+          <option>IC conformal 90%</option>
+          <option>Hatched: low-confidence cells</option>
+        </select>
+      </div>
+
+      <div class="group download-block">
+        <strong style="font-size: 12px;">Descargar selección</strong>
+        <button>GeoJSON</button>
+        <button>COG (raster)</button>
+        <button>CSV</button>
+      </div>
+
+      <div class="group" style="font-size: 11px; color: #6b7280;">
+        <strong>API:</strong> <code style="background: #e5e7eb; padding: 1px 4px; border-radius: 3px;">GET /v1/manzana/{ubigeo}</code>
+      </div>
+    </aside>
+
+    <section class="map-area">
+      <div class="map-placeholder">
+        <div class="map-overlay">
+          <h3>Lima Metropolitana — mayo 2028</h3>
+          <div class="legend-row"><div class="legend-box" style="background: #27ae60;"></div>&lt; 5%</div>
+          <div class="legend-row"><div class="legend-box" style="background: #f1c40f;"></div>5–15%</div>
+          <div class="legend-row"><div class="legend-box" style="background: #f39c12;"></div>15–25%</div>
+          <div class="legend-row"><div class="legend-box" style="background: #e74c3c;"></div>25–40%</div>
+          <div class="legend-row"><div class="legend-box" style="background: #c0392b;"></div>&gt; 40%</div>
+        </div>
+        <div class="map-attribution">Mockup — datos reales: peru-nowcast.pe</div>
+      </div>
+    </section>
+
+    <aside class="details">
+      <h2>Manzana seleccionada</h2>
+
+      <div class="selected-block">
+        <h3>Pucusana — manzana 47</h3>
+        <div class="ubigeo">UBIGEO 150124 · MZ-047</div>
+      </div>
+
+      <div class="stat-card warning">
+        <div class="label">Pobreza monetaria</div>
+        <div class="value">31,4%</div>
+        <div class="ci">IC 90% conformal: 25,7 – 37,1</div>
+      </div>
+
+      <div class="stat-card warning">
+        <div class="label">IPM (5 dim)</div>
+        <div class="value">0,32</div>
+        <div class="ci">IC 90%: 0,26 – 0,38</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="label">Dimensión dominante</div>
+        <div class="value" style="font-size: 16px; color: #6b7280;">Vivienda + Salud</div>
+        <div class="ci">Educación: 0,12 — Empleo: 0,08</div>
+      </div>
+
+      <div class="stat-card good">
+        <div class="label">Δ vs ene-2028</div>
+        <div class="value">−1,8 pp</div>
+        <div class="ci">Tendencia bajista — 5 meses</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="label">Latencia del dato</div>
+        <div class="value" style="font-size: 14px;">17 días</div>
+        <div class="ci">Sentinel-2 captura del 14-may + CDR mayo</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Datos abiertos bajo licencia CC-BY 4.0 · Código <a>github.com/dqiego/peru-nowcast</a> ·
+    Modelo <a>huggingface.co/peru-nowcast</a> · Proyecto financiado por Fundación BBVA — Becas Leonardo · Hospedado en [institución]
+  </footer>
+
+</body>
+</html>
