@@ -1,0 +1,46 @@
+# PERÚ-NOWCAST PoC — configuración del experimento Lima 2018
+
+data:
+  region: lima_metropolitana
+  ubigeo_prefix: "1501"          # Provincia de Lima INEI ubigeo
+  year: 2018
+  reference_map: mapa_inei_2018
+
+sentinel2:
+  collection: COPERNICUS/S2_SR_HARMONIZED
+  cloud_threshold: 20            # Porcentaje máximo de nubes por escena
+  start_date: "2018-01-01"
+  end_date: "2018-12-31"
+  bands: [B2, B3, B4, B8, B11, B12]  # Blue, Green, Red, NIR, SWIR1, SWIR2
+  tile_size: 256                 # Píxeles por lado (a 10m = 2.56 km)
+  resolution_m: 10
+
+viirs:
+  collection: NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG
+  start_date: "2018-01-01"
+  end_date: "2018-12-31"
+  reduction: median
+
+training:
+  spatial_kfold: 5               # k-fold con grupos = distrito
+  random_seed: 42
+  batch_size: 32
+  num_workers: 4
+
+xgboost:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  early_stopping_rounds: 30
+
+resnet18:
+  pretrained: imagenet
+  num_input_channels: 6           # Bandas Sentinel-2 listadas arriba
+  epochs: 30
+  lr: 0.001
+  weight_decay: 0.0001
+
+evaluation:
+  primary_metric: mae
+  secondary_metrics: [r2, accuracy_binary, auc, brier]
+  output_dir: results/metrics

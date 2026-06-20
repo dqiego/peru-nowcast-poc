@@ -1,0 +1,29 @@
+# Datos crudos y procesados
+data/raw/
+data/processed/
+*.tif
+*.tiff
+*.nc
+*.parquet
+*.zarr/
+
+# Resultados pesados
+results/models/
+results/checkpoints/
+*.pth
+*.ckpt
+*.pkl
+
+# Entornos
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Earth Engine credentials
+.config/earthengine/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

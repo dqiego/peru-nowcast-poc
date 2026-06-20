@@ -1,0 +1,45 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+pyyaml>=6.0
+
+# Geospatial
+earthengine-api>=0.1.385
+geopandas>=0.14
+rasterio>=1.3.9
+xarray>=2024.1
+rioxarray>=0.15
+shapely>=2.0
+pyproj>=3.6
+
+# Deep learning
+torch>=2.2
+torchvision>=0.17
+pytorch-lightning>=2.2
+timm>=0.9
+
+# Tree-based ML
+xgboost>=2.0
+lightgbm>=4.2
+
+# Conformal prediction
+mapie>=0.8
+
+# Visualization
+matplotlib>=3.8
+seaborn>=0.13
+folium>=0.15
+contextily>=1.4
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.27
+
+# Data management
+dvc[gs]>=3.40
+
+# Quality
+ruff>=0.2
+pre-commit>=3.6
