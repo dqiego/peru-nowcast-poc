@@ -27,3 +27,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Python compilados
+__pycache__/
+*.pyc
+*.pyo
