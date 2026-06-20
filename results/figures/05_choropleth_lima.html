@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ad58aa9ee8856d2113889d784bbb4ff4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 12px; left: 50px; z-index: 9999;
+                background: white; padding: 10px 14px; border: 1px solid #888;
+                border-radius: 4px; font-family: Arial; box-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+      <b>Pobreza monetaria distrital — Lima Metropolitana 2018</b><br>
+      <small>Fuente: INEI, Mapa de Pobreza Provincial y Distrital · PERÚ-NOWCAST PoC</small>
+    </div>
+    
+    
+            <div class="folium-map" id="map_ad58aa9ee8856d2113889d784bbb4ff4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ad58aa9ee8856d2113889d784bbb4ff4 = L.map(
+                "map_ad58aa9ee8856d2113889d784bbb4ff4",
+                {
+                    center: [-12.05, -76.95],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_be8983fbadbe28cfa4b0d82fd2e22f8e = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_be8983fbadbe28cfa4b0d82fd2e22f8e.addTo(map_ad58aa9ee8856d2113889d784bbb4ff4);
+        
+    
+        function geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_styler(feature) {
+            switch(feature.properties.OBJECTID) {
+                case 705: 
+                    return {"color": "black", "fillColor": "#990026ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 706: 
+                    return {"color": "black", "fillColor": "#fecf6bff", "fillOpacity": 0.75, "weight": 0.6};
+                case 716: 
+                    return {"color": "black", "fillColor": "#fd7c37ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 745: 
+                    return {"color": "black", "fillColor": "#fd6931ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 750: 
+                    return {"color": "black", "fillColor": "#d20e20ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 751: case 899: 
+                    return {"color": "black", "fillColor": "#de161dff", "fillOpacity": 0.75, "weight": 0.6};
+                case 753: 
+                    return {"color": "black", "fillColor": "#e7221eff", "fillOpacity": 0.75, "weight": 0.6};
+                case 757: 
+                    return {"color": "black", "fillColor": "#fe9840ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 760: 
+                    return {"color": "black", "fillColor": "#ffed9fff", "fillOpacity": 0.75, "weight": 0.6};
+                case 762: 
+                    return {"color": "black", "fillColor": "#f33a24ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 763: 
+                    return {"color": "black", "fillColor": "#fd572cff", "fillOpacity": 0.75, "weight": 0.6};
+                case 768: case 777: 
+                    return {"color": "black", "fillColor": "#ffffcbff", "fillOpacity": 0.75, "weight": 0.6};
+                case 771: 
+                    return {"color": "black", "fillColor": "#fff0a5ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 778: case 785: 
+                    return {"color": "black", "fillColor": "#fffbc1ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 780: 
+                    return {"color": "black", "fillColor": "#fffdc6ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 781: 
+                    return {"color": "black", "fillColor": "#fff7b8ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 782: 
+                    return {"color": "black", "fillColor": "#fff8bbff", "fillOpacity": 0.75, "weight": 0.6};
+                case 787: 
+                    return {"color": "black", "fillColor": "#fffcc5ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 790: 
+                    return {"color": "black", "fillColor": "#ffde80ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 791: 
+                    return {"color": "black", "fillColor": "#fff6b6ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 793: 
+                    return {"color": "black", "fillColor": "#d40f20ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 795: 
+                    return {"color": "black", "fillColor": "#fe9e43ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 796: 
+                    return {"color": "black", "fillColor": "#fff9bcff", "fillOpacity": 0.75, "weight": 0.6};
+                case 798: 
+                    return {"color": "black", "fillColor": "#ffe894ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 808: 
+                    return {"color": "black", "fillColor": "#fec45fff", "fillOpacity": 0.75, "weight": 0.6};
+                case 810: 
+                    return {"color": "black", "fillColor": "#feaf4aff", "fillOpacity": 0.75, "weight": 0.6};
+                case 812: 
+                    return {"color": "black", "fillColor": "#f43c25ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 814: 
+                    return {"color": "black", "fillColor": "#ed2e21ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 816: 
+                    return {"color": "black", "fillColor": "#fe9a41ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 818: 
+                    return {"color": "black", "fillColor": "#f03423ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 825: 
+                    return {"color": "black", "fillColor": "#feae4aff", "fillOpacity": 0.75, "weight": 0.6};
+                case 826: 
+                    return {"color": "black", "fillColor": "#cd0a22ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 833: 
+                    return {"color": "black", "fillColor": "#fea747ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 838: 
+                    return {"color": "black", "fillColor": "#fec560ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 846: 
+                    return {"color": "black", "fillColor": "#f94728ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 851: 
+                    return {"color": "black", "fillColor": "#e8221eff", "fillOpacity": 0.75, "weight": 0.6};
+                case 855: 
+                    return {"color": "black", "fillColor": "#ec2b20ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 868: 
+                    return {"color": "black", "fillColor": "#ad0026ff", "fillOpacity": 0.75, "weight": 0.6};
+                case 877: 
+                    return {"color": "black", "fillColor": "#ba0026ff", "fillOpacity": 0.75, "weight": 0.6};
+                default:
+                    return {"color": "black", "fillColor": "#dd151dff", "fillOpacity": 0.75, "weight": 0.6};
+            }
+        }
+
+        function geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913 = L.geoJson(null, {
+                onEachFeature: geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_onEachFeature,
+            
+                style: geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_styler,
+            ...{
+}
+        });
+
+        function geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_add (data) {
+            geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913
+                .addData(data);
+        }
+            geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913_add({"crs": {"properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}, "type": "name"}, "features": [{"geometry": {"coordinates": [[[-76.75330273600825, -12.428900355207638], [-76.75168161100673, -12.462689480239103], [-76.78416423603711, -12.51993160529239], [-76.80248048605424, -12.504322230277847], [-76.78006836103326, -12.417058605196596], [-76.75330273600825, -12.428900355207638]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 2908.31, "DCTO": "LEY", "FECHA": "22/01/1943", "IDDIST": "150124", "IDDPTO": "15", "IDPROV": "1501", "LEY": "9782", "NOMBDEP": "LIMA", "NOMBDIST": "PUCUSANA", "NOMBPROV": "LIMA", "NOM_CAP": "PUCUSANA", "OBJECTID": 705, "SHAPE_AREA": 0.00241249649, "SHAPE_AR_1": 0.00241798033, "SHAPE_LENG": 0.36480843959, "SHAPE_LE_1": 0.36583732839, "pobreza": 23.739385, "popup": "\u003cb\u003ePUCUSANA\u003c/b\u003e\u003cbr\u003eUbigeo: 150124\u003cbr\u003ePobreza: 23.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.75690636101162, -12.401468730182058], [-76.75330273600825, -12.428900355207638], [-76.78006836103326, -12.417058605196596], [-76.7798984860331, -12.399449230180206], [-76.75690636101162, -12.401468730182058]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 775.33, "DCTO": "LEY", "FECHA": "16/01/1962", "IDDIST": "150138", "IDDPTO": "15", "IDPROV": "1501", "LEY": "13888", "NOMBDEP": "LIMA", "NOMBDIST": "SANTA MARIA DEL MAR", "NOMBPROV": "LIMA", "NOM_CAP": "SANTA MARIA DEL MAR", "OBJECTID": 706, "SHAPE_AREA": 0.00064829395, "SHAPE_AR_1": 0.00064447829, "SHAPE_LENG": 0.14516573, "SHAPE_LE_1": 0.14521865952, "pobreza": 7.065562000000001, "popup": "\u003cb\u003eSANTA MARIA DEL MAR\u003c/b\u003e\u003cbr\u003eUbigeo: 150138\u003cbr\u003ePobreza: 7.1%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.66799223592851, -12.36023048014369], [-76.68341148594291, -12.382109730164053], [-76.75690636101162, -12.401468730182058], [-76.7798984860331, -12.399449230180206], [-76.78920311104181, -12.383925605165741], [-76.72539011098215, -12.34132110512607], [-76.67841998593825, -12.333489980118777], [-76.66799223592851, -12.36023048014369]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 5363.84, "DCTO": "LEY", "FECHA": "05/05/1946", "IDDIST": "150129", "IDDPTO": "15", "IDPROV": "1501", "LEY": "10582", "NOMBDEP": "LIMA", "NOMBDIST": "SAN BARTOLO", "NOMBPROV": "LIMA", "NOM_CAP": "SAN BARTOLO", "OBJECTID": 716, "SHAPE_AREA": 0.00446893051, "SHAPE_AR_1": 0.00445813692, "SHAPE_LENG": 0.37209145003, "SHAPE_LE_1": 0.36851115788, "pobreza": 13.336333, "popup": "\u003cb\u003eSAN BARTOLO\u003c/b\u003e\u003cbr\u003eUbigeo: 150129\u003cbr\u003ePobreza: 13.3%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.67841998593825, -12.333489980118777], [-76.72539011098215, -12.34132110512607], [-76.78920311104181, -12.383925605165741], [-76.81619923606705, -12.345376980129847], [-76.72729998598393, -12.295269980083187], [-76.6656199859263, -12.24376998003522], [-76.64557998590759, -12.211669980005338], [-76.62109961088473, -12.226883105019494], [-76.63678886089939, -12.279363980068359], [-76.67841998593825, -12.333489980118777]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 12965.18, "DCTO": "LEY", "FECHA": "07/04/1954", "IDDIST": "150127", "IDDPTO": "15", "IDPROV": "1501", "LEY": "12096", "NOMBDEP": "LIMA", "NOMBDIST": "PUNTA NEGRA", "NOMBPROV": "LIMA", "NOM_CAP": "PUNTA NEGRA", "OBJECTID": 745, "SHAPE_AREA": 0.01072098887, "SHAPE_AR_1": 0.0107734885, "SHAPE_LENG": 0.59091314075, "SHAPE_LE_1": 0.59585055368, "pobreza": 14.288621000000004, "popup": "\u003cb\u003ePUNTA NEGRA\u003c/b\u003e\u003cbr\u003eUbigeo: 150127\u003cbr\u003ePobreza: 14.3%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.91095961115573, -12.233494980025638], [-76.9398632361828, -12.247732480038872], [-76.97590423621654, -12.230748105023045], [-76.97291273621376, -12.19494972998972], [-76.95166998619386, -12.185589854981009], [-76.91095961115573, -12.233494980025638]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 3397.28, "DCTO": "LEY", "FECHA": "01/06/1983", "IDDIST": "150142", "IDDPTO": "15", "IDPROV": "1501", "LEY": "23605", "NOMBDEP": "LIMA", "NOMBDIST": "VILLA EL SALVADOR", "NOMBPROV": "LIMA", "NOM_CAP": "VILLA EL SALVADOR", "OBJECTID": 750, "SHAPE_AREA": 0.00282147717, "SHAPE_AR_1": 0.00282139158, "SHAPE_LENG": 0.23083273592, "SHAPE_LE_1": 0.2308913782, "pobreza": 20.166089, "popup": "\u003cb\u003eVILLA EL SALVADOR\u003c/b\u003e\u003cbr\u003eUbigeo: 150142\u003cbr\u003ePobreza: 20.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.64557998590759, -12.211669980005338], [-76.6656199859263, -12.24376998003522], [-76.72729998598393, -12.295269980083187], [-76.81619923606705, -12.345376980129847], [-76.84309761109223, -12.311703105098449], [-76.8192417360699, -12.282846355071586], [-76.74006998599587, -12.253639980044404], [-76.66203123592297, -12.177962854973963], [-76.64557998590759, -12.211669980005338]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 12194.62, "DCTO": "LEY", "FECHA": "07/04/1954", "IDDIST": "150126", "IDDPTO": "15", "IDPROV": "1501", "LEY": "12095", "NOMBDEP": "LIMA", "NOMBDIST": "PUNTA HERMOSA", "NOMBPROV": "LIMA", "NOM_CAP": "PUNTA HERMOSA", "OBJECTID": 751, "SHAPE_AREA": 0.01014436305, "SHAPE_AR_1": 0.01013153604, "SHAPE_LENG": 0.59084377432, "SHAPE_LE_1": 0.59696424101, "pobreza": 19.183087, "popup": "\u003cb\u003ePUNTA HERMOSA\u003c/b\u003e\u003cbr\u003eUbigeo: 150126\u003cbr\u003ePobreza: 19.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.66203123592297, -12.177962854973963], [-76.74006998599587, -12.253639980044404], [-76.8192417360699, -12.282846355071586], [-76.84309761109223, -12.311703105098449], [-76.9398632361828, -12.247732480038872], [-76.91095961115573, -12.233494980025638], [-76.890953111137, -12.207761730001668], [-76.8458318610948, -12.221167730014164], [-76.78919923604181, -12.202914104997172], [-76.73397836099019, -12.164414104961308], [-76.66203123592297, -12.177962854973963]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 18763.08, "DCTO": "LEY", "FECHA": "02/01/1857", "IDDIST": "150119", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "LURIN", "NOMBPROV": "LIMA", "NOM_CAP": "LURIN", "OBJECTID": 753, "SHAPE_AREA": 0.01554849519, "SHAPE_AR_1": 0.01558579404, "SHAPE_LENG": 0.77561326409, "SHAPE_LE_1": 0.77990225126, "pobreza": 18.264468, "popup": "\u003cb\u003eLURIN\u003c/b\u003e\u003cbr\u003eUbigeo: 150119\u003cbr\u003ePobreza: 18.3%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.01603511125415, -12.15562885495309], [-76.98623736122623, -12.167665854964293], [-76.97291273621376, -12.19494972998972], [-76.97590423621654, -12.230748105023045], [-77.03770898627447, -12.204083979998186], [-77.02630861126379, -12.157306604954663], [-77.01603511125415, -12.15562885495309]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 3701.51, "DCTO": "LEY", "FECHA": "02/01/1857", "IDDIST": "150108", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "CHORRILLOS", "NOMBPROV": "LIMA", "NOM_CAP": "CHORRILLOS", "OBJECTID": 757, "SHAPE_AREA": 0.00307789136, "SHAPE_AR_1": 0.0030735361, "SHAPE_LENG": 0.30967015126, "SHAPE_LE_1": 0.30939357305, "pobreza": 11.60839, "popup": "\u003cb\u003eCHORRILLOS\u003c/b\u003e\u003cbr\u003eUbigeo: 150108\u003cbr\u003ePobreza: 11.6%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.01799998625599, -12.131246104930389], [-77.01603511125415, -12.15562885495309], [-77.02630861126379, -12.157306604954663], [-77.02943748626672, -12.140140604938653], [-77.01799998625599, -12.131246104930389]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 274.85, "DCTO": "LEY", "FECHA": "26/10/1874", "IDDIST": "150104", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "BARRANCO", "NOMBPROV": "LIMA", "NOM_CAP": "BARRANCO", "OBJECTID": 760, "SHAPE_AREA": 0.0002279573, "SHAPE_AR_1": 0.00022817755, "SHAPE_LENG": 0.08229323943, "SHAPE_LE_1": 0.08151857517, "pobreza": 3.1723250000000003, "popup": "\u003cb\u003eBARRANCO\u003c/b\u003e\u003cbr\u003eUbigeo: 150104\u003cbr\u003ePobreza: 3.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.91078198615558, -12.122333479922114], [-76.88124023612791, -12.167859479964521], [-76.890953111137, -12.207761730001668], [-76.91095961115573, -12.233494980025638], [-76.95166998619386, -12.185589854981009], [-76.94079111118367, -12.122160854921937], [-76.91078198615558, -12.122333479922114]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 6622.29, "DCTO": "LEY", "FECHA": "28/12/1961", "IDDIST": "150143", "IDDPTO": "15", "IDPROV": "1501", "LEY": "13796", "NOMBDEP": "LIMA", "NOMBDIST": "VILLA MARIA DEL TRIUNFO", "NOMBPROV": "LIMA", "NOM_CAP": "VILLA MARIA DEL TRIUNFO", "OBJECTID": 762, "SHAPE_AREA": 0.00547192894, "SHAPE_AR_1": 0.00549889672, "SHAPE_LENG": 0.33315475468, "SHAPE_LE_1": 0.33137816965, "pobreza": 16.823515, "popup": "\u003cb\u003eVILLA MARIA DEL TRIUNFO\u003c/b\u003e\u003cbr\u003eUbigeo: 150143\u003cbr\u003ePobreza: 16.8%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.94774611119018, -12.11753510491764], [-76.94079111118367, -12.122160854921937], [-76.95166998619386, -12.185589854981009], [-76.97291273621376, -12.19494972998972], [-76.98623736122623, -12.167665854964293], [-76.94774611119018, -12.11753510491764]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 2225.42, "DCTO": "LEY", "FECHA": "12/01/1965", "IDDIST": "150133", "IDDPTO": "15", "IDPROV": "1501", "LEY": "15382", "NOMBDEP": "LIMA", "NOMBDIST": "SAN JUAN DE MIRAFLORES", "NOMBPROV": "LIMA", "NOM_CAP": "CIUDAD DE DIOS", "OBJECTID": 763, "SHAPE_AREA": 0.00186533679, "SHAPE_AR_1": 0.00184771401, "SHAPE_LENG": 0.23361624077, "SHAPE_LE_1": 0.23392638859, "pobreza": 15.181919999999998, "popup": "\u003cb\u003eSAN JUAN DE MIRAFLORES\u003c/b\u003e\u003cbr\u003eUbigeo: 150133\u003cbr\u003ePobreza: 15.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.00258636124157, -12.126561854926019], [-77.01799998625599, -12.131246104930389], [-77.02943748626672, -12.140140604938653], [-77.0559667362916, -12.111019479911542], [-77.02732161126472, -12.102841979903912], [-77.00258636124157, -12.126561854926019]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 914.88, "DCTO": "LEY", "FECHA": "02/01/1857", "IDDIST": "150122", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "MIRAFLORES", "NOMBPROV": "LIMA", "NOM_CAP": "MIRAFLORES", "OBJECTID": 768, "SHAPE_AREA": 0.00076018975, "SHAPE_AR_1": 0.00075944442, "SHAPE_LENG": 0.1884543863, "SHAPE_LE_1": 0.18934032954, "pobreza": 0.0855, "popup": "\u003cb\u003eMIRAFLORES\u003c/b\u003e\u003cbr\u003eUbigeo: 150122\u003cbr\u003ePobreza: 0.1%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.01044136124891, -12.107277354908053], [-76.99361723623315, -12.111321604911833], [-77.00258636124157, -12.126561854926019], [-77.02732161126472, -12.102841979903912], [-77.01044136124891, -12.107277354908053]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 462.9, "DCTO": "D.L.", "FECHA": "15/07/1949", "IDDIST": "150141", "IDDPTO": "15", "IDPROV": "1501", "LEY": "11058", "NOMBDEP": "LIMA", "NOMBDIST": "SURQUILLO", "NOMBPROV": "LIMA", "NOM_CAP": "SURQUILLO", "OBJECTID": 771, "SHAPE_AREA": 0.00038400445, "SHAPE_AR_1": 0.00038425396, "SHAPE_LENG": 0.11212395314, "SHAPE_LE_1": 0.11131117019, "pobreza": 2.747559, "popup": "\u003cb\u003eSURQUILLO\u003c/b\u003e\u003cbr\u003eUbigeo: 150141\u003cbr\u003ePobreza: 2.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.0228123612605, -12.090810604892726], [-77.00982973624835, -12.089158854891187], [-77.01044136124891, -12.107277354908053], [-77.02732161126472, -12.102841979903912], [-77.0559667362916, -12.111019479911542], [-77.06070898629605, -12.107660104908401], [-77.05498436129066, -12.091886729893709], [-77.04858598628469, -12.085040979887353], [-77.0228123612605, -12.090810604892726]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 970.02, "DCTO": "D.L.", "FECHA": "24/04/1931", "IDDIST": "150131", "IDDPTO": "15", "IDPROV": "1501", "LEY": "7113", "NOMBDEP": "LIMA", "NOMBDIST": "SAN ISIDRO", "NOMBPROV": "LIMA", "NOM_CAP": "SAN ISIDRO", "OBJECTID": 777, "SHAPE_AREA": 0.00080623416, "SHAPE_AR_1": 0.00080515093, "SHAPE_LENG": 0.16858173504, "SHAPE_LE_1": 0.16847019111, "pobreza": 0.0573462999999999, "popup": "\u003cb\u003eSAN ISIDRO\u003c/b\u003e\u003cbr\u003eUbigeo: 150131\u003cbr\u003ePobreza: 0.1%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.06314261129832, -12.086542979888716], [-77.05498436129066, -12.091886729893709], [-77.06070898629605, -12.107660104908401], [-77.07767573631195, -12.09557622989714], [-77.07210348630672, -12.083583979885987], [-77.06314261129832, -12.086542979888716]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 326.58, "DCTO": "LEY", "FECHA": "10/05/1920", "IDDIST": "150120", "IDDPTO": "15", "IDPROV": "1501", "LEY": "4101", "NOMBDEP": "LIMA", "NOMBDIST": "MAGDALENA DEL MAR", "NOMBPROV": "LIMA", "NOM_CAP": "MAGDALENA DEL MAR", "OBJECTID": 778, "SHAPE_AREA": 0.0002710428, "SHAPE_AR_1": 0.00027105314, "SHAPE_LENG": 0.08192458637, "SHAPE_LE_1": 0.08184176726, "pobreza": 0.7822179999999999, "popup": "\u003cb\u003eMAGDALENA DEL MAR\u003c/b\u003e\u003cbr\u003eUbigeo: 150120\u003cbr\u003ePobreza: 0.8%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.98169136122199, -12.084628854886972], [-76.99361723623315, -12.111321604911833], [-77.01044136124891, -12.107277354908053], [-77.00982973624835, -12.089158854891187], [-77.00414061124303, -12.084076229886447], [-76.98731636122724, -12.079939479882587], [-76.98169136122199, -12.084628854886972]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1035.91, "DCTO": "LEY", "FECHA": "01/06/1983", "IDDIST": "150130", "IDDPTO": "15", "IDPROV": "1501", "LEY": "23604", "NOMBDEP": "LIMA", "NOMBDIST": "SAN BORJA", "NOMBPROV": "LIMA", "NOM_CAP": "SAN FRANCISCO DE BORJA", "OBJECTID": 780, "SHAPE_AREA": 0.00086195811, "SHAPE_AR_1": 0.00085987629, "SHAPE_LENG": 0.12143195475, "SHAPE_LE_1": 0.12196440785, "pobreza": 0.463208, "popup": "\u003cb\u003eSAN BORJA\u003c/b\u003e\u003cbr\u003eUbigeo: 150130\u003cbr\u003ePobreza: 0.5%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.0228123612605, -12.090810604892726], [-77.04858598628469, -12.085040979887353], [-77.03629098627313, -12.079849604882504], [-77.02806836126544, -12.078710979881446], [-77.0228123612605, -12.090810604892726]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 274.95, "DCTO": "LEY", "FECHA": "29/05/1936", "IDDIST": "150116", "IDDPTO": "15", "IDPROV": "1501", "LEY": "8281", "NOMBDEP": "LIMA", "NOMBDIST": "LINCE", "NOMBPROV": "LIMA", "NOM_CAP": "LINCE", "OBJECTID": 781, "SHAPE_AREA": 0.00022820241, "SHAPE_AR_1": 0.00022820472, "SHAPE_LENG": 0.07184993641, "SHAPE_LE_1": 0.0718504395, "pobreza": 1.452933, "popup": "\u003cb\u003eLINCE\u003c/b\u003e\u003cbr\u003eUbigeo: 150116\u003cbr\u003ePobreza: 1.5%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.94774611119018, -12.11753510491764], [-76.98623736122623, -12.167665854964293], [-77.01603511125415, -12.15562885495309], [-77.01799998625599, -12.131246104930389], [-77.00258636124157, -12.126561854926019], [-76.99361723623315, -12.111321604911833], [-76.98169136122199, -12.084628854886972], [-76.97625586121688, -12.078133229880926], [-76.94774611119018, -12.11753510491764]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 3455.92, "DCTO": "-", "FECHA": "EPOC.INDEP.", "IDDIST": "150140", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "SANTIAGO DE SURCO", "NOMBPROV": "LIMA", "NOM_CAP": "SANTIAGO DE SURCO", "OBJECTID": 782, "SHAPE_AREA": 0.00287259166, "SHAPE_AR_1": 0.00286899529, "SHAPE_LENG": 0.33946426859, "SHAPE_LE_1": 0.34034478174, "pobreza": 1.231283, "popup": "\u003cb\u003eSANTIAGO DE SURCO\u003c/b\u003e\u003cbr\u003eUbigeo: 150140\u003cbr\u003ePobreza: 1.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.04965873628566, -12.070252979873581], [-77.06314261129832, -12.086542979888716], [-77.07210348630672, -12.083583979885987], [-77.077730486312, -12.068546854871975], [-77.06116998629648, -12.067525354871007], [-77.04965873628566, -12.070252979873581]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 464.52, "DCTO": "-", "FECHA": "EPOC.INDEP", "IDDIST": "150121", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "MAGDALENA VIEJA", "NOMBPROV": "LIMA", "NOM_CAP": "PUEBLO LIBRE", "OBJECTID": 785, "SHAPE_AREA": 0.0003847433, "SHAPE_AR_1": 0.00038551662, "SHAPE_LENG": 0.08288194286, "SHAPE_LE_1": 0.08308075834, "pobreza": 0.779682, "popup": "\u003cb\u003eMAGDALENA VIEJA\u003c/b\u003e\u003cbr\u003eUbigeo: 150121\u003cbr\u003ePobreza: 0.8%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.03629098627313, -12.079849604882504], [-77.04858598628469, -12.085040979887353], [-77.05498436129066, -12.091886729893709], [-77.06314261129832, -12.086542979888716], [-77.04965873628566, -12.070252979873581], [-77.04566986128191, -12.065251979868902], [-77.03629098627313, -12.079849604882504]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 434.33, "DCTO": "LEY", "FECHA": "13/12/1963", "IDDIST": "150113", "IDDPTO": "15", "IDPROV": "1501", "LEY": "14763", "NOMBDEP": "LIMA", "NOMBDIST": "JESUS MARIA", "NOMBPROV": "LIMA", "NOM_CAP": "JESUS MARIA", "OBJECTID": 787, "SHAPE_AREA": 0.00036100022, "SHAPE_AR_1": 0.00036047521, "SHAPE_LENG": 0.08800748479, "SHAPE_LE_1": 0.08799720685, "pobreza": 0.519235, "popup": "\u003cb\u003eJESUS MARIA\u003c/b\u003e\u003cbr\u003eUbigeo: 150113\u003cbr\u003ePobreza: 0.5%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.99779886123706, -12.060839854864799], [-76.98731636122724, -12.079939479882587], [-77.00414061124303, -12.084076229886447], [-77.00315623624208, -12.06261722986647], [-77.0017773612408, -12.061695354865599], [-76.99779886123706, -12.060839854864799]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 348.74, "DCTO": "LEY", "FECHA": "30/05/1968", "IDDIST": "150134", "IDDPTO": "15", "IDPROV": "1501", "LEY": "17023", "NOMBDEP": "LIMA", "NOMBDIST": "SAN LUIS", "NOMBPROV": "LIMA", "NOM_CAP": "SAN LUIS", "OBJECTID": 790, "SHAPE_AREA": 0.00028938103, "SHAPE_AR_1": 0.00028945022, "SHAPE_LENG": 0.09785997412, "SHAPE_LE_1": 0.09699476115, "pobreza": 5.473567, "popup": "\u003cb\u003eSAN LUIS\u003c/b\u003e\u003cbr\u003eUbigeo: 150134\u003cbr\u003ePobreza: 5.5%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.077730486312, -12.068546854871975], [-77.07210348630672, -12.083583979885987], [-77.07767573631195, -12.09557622989714], [-77.1115332363437, -12.079492229882156], [-77.10457111133718, -12.06335060486713], [-77.08725736132095, -12.061511354865411], [-77.077730486312, -12.068546854871975]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 958.84, "DCTO": "LEY", "FECHA": "10/05/1920", "IDDIST": "150136", "IDDPTO": "15", "IDPROV": "1501", "LEY": "4101", "NOMBDEP": "LIMA", "NOMBDIST": "SAN MIGUEL", "NOMBPROV": "LIMA", "NOM_CAP": "SAN MIGUEL", "OBJECTID": 791, "SHAPE_AREA": 0.00079624284, "SHAPE_AR_1": 0.00079575348, "SHAPE_LENG": 0.13386268008, "SHAPE_LE_1": 0.13389751993, "pobreza": 1.5817259999999995, "popup": "\u003cb\u003eSAN MIGUEL\u003c/b\u003e\u003cbr\u003eUbigeo: 150136\u003cbr\u003ePobreza: 1.6%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.70731998596527, -12.114019979914397], [-76.6792998609391, -12.130974229930173], [-76.66203123592297, -12.177962854973963], [-76.73397836099019, -12.164414104961308], [-76.78919923604181, -12.202914104997172], [-76.8458318610948, -12.221167730014164], [-76.890953111137, -12.207761730001668], [-76.88124023612791, -12.167859479964521], [-76.91078198615558, -12.122333479922114], [-76.88403711113052, -12.08979685489182], [-76.88913323613531, -12.05935635486345], [-76.83296873608276, -12.145072229943297], [-76.75154486100661, -12.135603604934497], [-76.70731998596527, -12.114019979914397]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 18589.78, "DCTO": "-", "FECHA": "EPOC.INDEP", "IDDIST": "150123", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "PACHACAMAC", "NOMBPROV": "LIMA", "NOM_CAP": "PACHACAMAC", "OBJECTID": 793, "SHAPE_AREA": 0.01534722254, "SHAPE_AR_1": 0.0154375223, "SHAPE_LENG": 0.86367064971, "SHAPE_LE_1": 0.8582173174, "pobreza": 20.000896, "popup": "\u003cb\u003ePACHACAMAC\u003c/b\u003e\u003cbr\u003eUbigeo: 150123\u003cbr\u003ePobreza: 20.0%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.00315623624208, -12.06261722986647], [-77.00414061124303, -12.084076229886447], [-77.00982973624835, -12.089158854891187], [-77.0228123612605, -12.090810604892726], [-77.02806836126544, -12.078710979881446], [-77.00315623624208, -12.06261722986647]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 914.18, "DCTO": "DEC.", "FECHA": "02/02/1920", "IDDIST": "150115", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "LA VICTORIA", "NOMBPROV": "LIMA", "NOM_CAP": "LA VICTORIA", "OBJECTID": 795, "SHAPE_AREA": 0.00075810106, "SHAPE_AR_1": 0.00075874385, "SHAPE_LENG": 0.12887395305, "SHAPE_LE_1": 0.12896790893, "pobreza": 11.057018, "popup": "\u003cb\u003eLA VICTORIA\u003c/b\u003e\u003cbr\u003eUbigeo: 150115\u003cbr\u003ePobreza: 11.1%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.88913323613531, -12.05935635486345], [-76.88403711113052, -12.08979685489182], [-76.91078198615558, -12.122333479922114], [-76.94079111118367, -12.122160854921937], [-76.94774611119018, -12.11753510491764], [-76.97625586121688, -12.078133229880926], [-76.88913323613531, -12.05935635486345]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 4873.98, "DCTO": "LEY", "FECHA": "06/02/1962", "IDDIST": "150114", "IDDPTO": "15", "IDPROV": "1501", "LEY": "13981", "NOMBDEP": "LIMA", "NOMBDIST": "LA MOLINA", "NOMBPROV": "LIMA", "NOM_CAP": "LA MOLINA", "OBJECTID": 796, "SHAPE_AREA": 0.004034167, "SHAPE_AR_1": 0.00404591574, "SHAPE_LENG": 0.30799393874, "SHAPE_LE_1": 0.30856421265, "pobreza": 1.168268, "popup": "\u003cb\u003eLA MOLINA\u003c/b\u003e\u003cbr\u003eUbigeo: 150114\u003cbr\u003ePobreza: 1.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.04566986128191, -12.065251979868902], [-77.04965873628566, -12.070252979873581], [-77.06116998629648, -12.067525354871007], [-77.04566986128191, -12.065251979868902]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 321.28, "DCTO": "D.L.", "FECHA": "15/07/1949", "IDDIST": "150105", "IDDPTO": "15", "IDPROV": "1501", "LEY": "11059", "NOMBDEP": "LIMA", "NOMBDIST": "BRE\u00d1A", "NOMBPROV": "LIMA", "NOM_CAP": "BRE\u00d1A", "OBJECTID": 798, "SHAPE_AREA": 0.00026641773, "SHAPE_AR_1": 0.00026663144, "SHAPE_LENG": 0.06668524602, "SHAPE_LE_1": 0.06676363498, "pobreza": 4.041467, "popup": "\u003cb\u003eBRE\u00d1A\u003c/b\u003e\u003cbr\u003eUbigeo: 150105\u003cbr\u003ePobreza: 4.0%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.0017773612408, -12.061695354865599], [-77.00315623624208, -12.06261722986647], [-77.02806836126544, -12.078710979881446], [-77.03629098627313, -12.079849604882504], [-77.04566986128191, -12.065251979868902], [-77.06116998629648, -12.067525354871007], [-77.077730486312, -12.068546854871975], [-77.08725736132095, -12.061511354865411], [-77.08760073632125, -12.05186572985644], [-77.08154686131557, -12.04701760485193], [-77.08294048631687, -12.036417854842059], [-77.04347048627989, -12.03886460484434], [-77.01261136125096, -12.037324229842907], [-77.00954436124808, -12.030870479836919], [-77.0017773612408, -12.061695354865599]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 2142.82, "DCTO": "-", "FECHA": "EPOC.INDEP", "IDDIST": "150101", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "LIMA", "NOMBPROV": "LIMA", "NOM_CAP": "LIMA", "OBJECTID": 808, "SHAPE_AREA": 0.00178674744, "SHAPE_AR_1": 0.00177826606, "SHAPE_LENG": 0.35824194955, "SHAPE_LE_1": 0.35649151517, "pobreza": 7.958983999999999, "popup": "\u003cb\u003eLIMA\u003c/b\u003e\u003cbr\u003eUbigeo: 150101\u003cbr\u003ePobreza: 8.0%"}, "type": "Feature"}, {"geometry": null, "properties": {"AREA_MINAM": 1067.91, "DCTO": "LEY", "FECHA": "25/10/1989", "IDDIST": "150137", "IDDPTO": "15", "IDPROV": "1501", "LEY": "25116", "NOMBDEP": "LIMA", "NOMBDIST": "SANTA ANITA", "NOMBPROV": "LIMA", "NOM_CAP": "SANTA ANITA - LOS FICUS", "OBJECTID": 810, "SHAPE_AREA": 0.00089310946, "SHAPE_AR_1": 0.00088629134, "SHAPE_LENG": 0.1446925299, "SHAPE_LE_1": 0.14298571225, "pobreza": 9.643694, "popup": "\u003cb\u003eSANTA ANITA\u003c/b\u003e\u003cbr\u003eUbigeo: 150137\u003cbr\u003ePobreza: 9.6%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.93694998618008, -12.02204010482868], [-76.95523473619718, -12.029335979835489], [-76.97342773621422, -12.058476729862624], [-76.99779886123706, -12.060839854864799], [-77.0017773612408, -12.061695354865599], [-77.00954436124808, -12.030870479836919], [-76.95310998619522, -12.022259979828904], [-76.93694998618008, -12.02204010482868]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1331.44, "DCTO": "LEY", "FECHA": "06/01/1965", "IDDIST": "150111", "IDDPTO": "15", "IDPROV": "1501", "LEY": "15353", "NOMBDEP": "LIMA", "NOMBDIST": "EL AGUSTINO", "NOMBPROV": "LIMA", "NOM_CAP": "EL AGUSTINO", "OBJECTID": 812, "SHAPE_AREA": 0.001095781, "SHAPE_AR_1": 0.0011049603, "SHAPE_LENG": 0.27011701121, "SHAPE_LE_1": 0.26755930552, "pobreza": 16.689837, "popup": "\u003cb\u003eEL AGUSTINO\u003c/b\u003e\u003cbr\u003eUbigeo: 150111\u003cbr\u003ePobreza: 16.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.7223387359793, -11.999593979807827], [-76.67807998593794, -12.052979854857552], [-76.70731998596527, -12.114019979914397], [-76.75154486100661, -12.135603604934497], [-76.83296873608276, -12.145072229943297], [-76.88913323613531, -12.05935635486345], [-76.82465748607498, -12.04750785485242], [-76.78285873603588, -12.02324710482984], [-76.7223387359793, -11.999593979807827]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 22497.01, "DCTO": "D.L.", "FECHA": "03/03/1970", "IDDIST": "150109", "IDDPTO": "15", "IDPROV": "1501", "LEY": "18166", "NOMBDEP": "LIMA", "NOMBDIST": "CIENEGUILLA", "NOMBPROV": "LIMA", "NOM_CAP": "CIENEGUILLA", "OBJECTID": 814, "SHAPE_AREA": 0.01880590953, "SHAPE_AR_1": 0.01867704112, "SHAPE_LENG": 0.59837572806, "SHAPE_LE_1": 0.60520112427, "pobreza": 17.529394000000003, "popup": "\u003cb\u003eCIENEGUILLA\u003c/b\u003e\u003cbr\u003eUbigeo: 150109\u003cbr\u003ePobreza: 17.5%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.01261136125096, -12.037324229842907], [-77.04347048627989, -12.03886460484434], [-77.05296911128879, -12.011032604818416], [-77.03065423626786, -11.99638872980479], [-77.01261136125096, -12.037324229842907]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1212.11, "DCTO": "DEC.", "FECHA": "02/02/1920", "IDDIST": "150128", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "RIMAC", "NOMBPROV": "LIMA", "NOM_CAP": "RIMAC", "OBJECTID": 816, "SHAPE_AREA": 0.00101074475, "SHAPE_AR_1": 0.00100581986, "SHAPE_LENG": 0.1548964469, "SHAPE_LE_1": 0.15546626237, "pobreza": 11.429909, "popup": "\u003cb\u003eRIMAC\u003c/b\u003e\u003cbr\u003eUbigeo: 150128\u003cbr\u003ePobreza: 11.4%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.78285873603588, -12.02324710482984], [-76.82465748607498, -12.04750785485242], [-76.88913323613531, -12.05935635486345], [-76.97625586121688, -12.078133229880926], [-76.98169136122199, -12.084628854886972], [-76.98731636122724, -12.079939479882587], [-76.99779886123706, -12.060839854864799], [-76.97342773621422, -12.058476729862624], [-76.95523473619718, -12.029335979835489], [-76.93694998618008, -12.02204010482868], [-76.83720748608671, -11.992594104801304], [-76.78285873603588, -12.02324710482984]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 8454.77, "DCTO": "-", "FECHA": "EPOC.INDEP", "IDDIST": "150103", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "ATE", "NOMBPROV": "LIMA", "NOM_CAP": "VITARTE", "OBJECTID": 818, "SHAPE_AREA": 0.00689656031, "SHAPE_AR_1": 0.00701730046, "SHAPE_LENG": 0.58417568105, "SHAPE_LE_1": 0.58944646739, "pobreza": 17.174936, "popup": "\u003cb\u003eATE\u003c/b\u003e\u003cbr\u003eUbigeo: 150103\u003cbr\u003ePobreza: 17.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.71479298597224, -11.992364854801101], [-76.7223387359793, -11.999593979807827], [-76.78285873603588, -12.02324710482984], [-76.83720748608671, -11.992594104801304], [-76.73124623598764, -11.961554104772388], [-76.71479298597224, -11.992364854801101]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 4266.05, "DCTO": "LEY", "FECHA": "24/04/1940", "IDDIST": "150107", "IDDPTO": "15", "IDPROV": "1501", "LEY": "9080", "NOMBDEP": "LIMA", "NOMBDIST": "CHACLACAYO", "NOMBPROV": "LIMA", "NOM_CAP": "CHACLACAYO", "OBJECTID": 825, "SHAPE_AREA": 0.00353073941, "SHAPE_AR_1": 0.00354064133, "SHAPE_LENG": 0.30677893905, "SHAPE_LE_1": 0.30505940928, "pobreza": 9.712625, "popup": "\u003cb\u003eCHACLACAYO\u003c/b\u003e\u003cbr\u003eUbigeo: 150107\u003cbr\u003ePobreza: 9.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.03065423626786, -11.99638872980479], [-77.05296911128879, -12.011032604818416], [-77.0614023612967, -12.008361354815927], [-77.0598203612952, -11.97691997978664], [-77.02828123626566, -11.96067772977152], [-77.03065423626786, -11.99638872980479]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1608.25, "DCTO": "LEY", "FECHA": "16/03/1964", "IDDIST": "150112", "IDDPTO": "15", "IDPROV": "1501", "LEY": "14965", "NOMBDEP": "LIMA", "NOMBDIST": "INDEPENDENCIA", "NOMBPROV": "LIMA", "NOM_CAP": "INDEPENDENCIA", "OBJECTID": 826, "SHAPE_AREA": 0.00133648733, "SHAPE_AR_1": 0.00133434105, "SHAPE_LENG": 0.16414905158, "SHAPE_LE_1": 0.16231822815, "pobreza": 20.590949, "popup": "\u003cb\u003eINDEPENDENCIA\u003c/b\u003e\u003cbr\u003eUbigeo: 150112\u003cbr\u003ePobreza: 20.6%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.0614023612967, -12.008361354815927], [-77.05296911128879, -12.011032604818416], [-77.04347048627989, -12.03886460484434], [-77.08294048631687, -12.036417854842059], [-77.0935117363268, -12.038138729843638], [-77.08786136132149, -12.016214854823234], [-77.12868998635979, -11.937179979749622], [-77.09588998632903, -11.950089979761666], [-77.08419348631804, -11.934310479746962], [-77.0614023612967, -12.008361354815927]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 3667.36, "DCTO": "D.L.", "FECHA": "22/05/1950", "IDDIST": "150135", "IDDPTO": "15", "IDPROV": "1501", "LEY": "11369", "NOMBDEP": "LIMA", "NOMBDIST": "SAN MARTIN DE PORRES", "NOMBPROV": "LIMA", "NOM_CAP": "BARRIO OBRERO INDUSTRIAL", "OBJECTID": 833, "SHAPE_AREA": 0.00301321337, "SHAPE_AR_1": 0.00304264979, "SHAPE_LENG": 0.41149231384, "SHAPE_LE_1": 0.41305285337, "pobreza": 10.343179, "popup": "\u003cb\u003eSAN MARTIN DE PORRES\u003c/b\u003e\u003cbr\u003eUbigeo: 150135\u003cbr\u003ePobreza: 10.3%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.0598203612952, -11.97691997978664], [-77.0614023612967, -12.008361354815927], [-77.08419348631804, -11.934310479746962], [-77.07348323630801, -11.918367729732115], [-77.0598203612952, -11.97691997978664]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1820.75, "DCTO": "LEY", "FECHA": "06/04/1989", "IDDIST": "150117", "IDDPTO": "15", "IDPROV": "1501", "LEY": "25017", "NOMBDEP": "LIMA", "NOMBDIST": "LOS OLIVOS", "NOMBPROV": "LIMA", "NOM_CAP": "LAS PALMERAS", "OBJECTID": 838, "SHAPE_AREA": 0.00151372777, "SHAPE_AR_1": 0.00151051254, "SHAPE_LENG": 0.23285639033, "SHAPE_LE_1": 0.23427947032, "pobreza": 7.881448000000001, "popup": "\u003cb\u003eLOS OLIVOS\u003c/b\u003e\u003cbr\u003eUbigeo: 150117\u003cbr\u003ePobreza: 7.9%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.98795461122783, -11.897146104712366], [-77.02828123626566, -11.96067772977152], [-77.0598203612952, -11.97691997978664], [-77.07348323630801, -11.918367729732115], [-77.05405986128982, -11.889839979705542], [-77.025481986263, -11.909277979723665], [-76.98795461122783, -11.897146104712366]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 4875.15, "DCTO": "LEY", "FECHA": "12/12/1961", "IDDIST": "150110", "IDDPTO": "15", "IDPROV": "1501", "LEY": "13757", "NOMBDEP": "LIMA", "NOMBDIST": "COMAS", "NOMBPROV": "LIMA", "NOM_CAP": "LA LIBERTAD", "OBJECTID": 846, "SHAPE_AREA": 0.00404188228, "SHAPE_AR_1": 0.0040440259, "SHAPE_LENG": 0.32752178595, "SHAPE_LE_1": 0.31618142232, "pobreza": 16.044522999999998, "popup": "\u003cb\u003eCOMAS\u003c/b\u003e\u003cbr\u003eUbigeo: 150110\u003cbr\u003ePobreza: 16.0%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.70401736096221, -11.891384979707045], [-76.66876998592926, -11.923549979737004], [-76.64833411091016, -11.967373104777835], [-76.71479298597224, -11.992364854801101], [-76.73124623598764, -11.961554104772388], [-76.83720748608671, -11.992594104801304], [-76.93694998618008, -12.02204010482868], [-76.95310998619522, -12.022259979828904], [-76.96939798621044, -11.99492697980344], [-76.93137311117485, -11.94217397975432], [-76.89374511113961, -11.956220604767418], [-76.79167998604414, -11.927609979740788], [-76.72793998598455, -11.875709979692452], [-76.70401736096221, -11.891384979707045]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 24585.57, "DCTO": "-", "FECHA": "EPOC.INDEP", "IDDIST": "150118", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "LURIGANCHO", "NOMBPROV": "LIMA", "NOM_CAP": "CHOSICA", "OBJECTID": 851, "SHAPE_AREA": 0.02047920741, "SHAPE_AR_1": 0.02040174091, "SHAPE_LENG": 0.8716572533, "SHAPE_LE_1": 0.864331231, "pobreza": 18.234247, "popup": "\u003cb\u003eLURIGANCHO\u003c/b\u003e\u003cbr\u003eUbigeo: 150118\u003cbr\u003ePobreza: 18.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.93137311117485, -11.94217397975432], [-76.96939798621044, -11.99492697980344], [-76.95310998619522, -12.022259979828904], [-77.00954436124808, -12.030870479836919], [-77.01261136125096, -12.037324229842907], [-77.03065423626786, -11.99638872980479], [-77.02828123626566, -11.96067772977152], [-76.98795461122783, -11.897146104712366], [-76.94227536118507, -11.860867229678595], [-76.91210748615681, -11.88927472970508], [-76.93137311117485, -11.94217397975432]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 14040.45, "DCTO": "LEY", "FECHA": "13/01/1967", "IDDIST": "150132", "IDDPTO": "15", "IDPROV": "1501", "LEY": "16382", "NOMBDEP": "LIMA", "NOMBDIST": "SAN JUAN DE LURIGANCHO", "NOMBPROV": "LIMA", "NOM_CAP": "SAN JUAN DE LURIGANCHO", "OBJECTID": 855, "SHAPE_AREA": 0.01164695647, "SHAPE_AR_1": 0.01164842606, "SHAPE_LENG": 0.57563258471, "SHAPE_LE_1": 0.55820118155, "pobreza": 17.703940000000003, "popup": "\u003cb\u003eSAN JUAN DE LURIGANCHO\u003c/b\u003e\u003cbr\u003eUbigeo: 150132\u003cbr\u003ePobreza: 17.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.05405986128982, -11.889839979705542], [-77.07348323630801, -11.918367729732115], [-77.08419348631804, -11.934310479746962], [-77.09588998632903, -11.950089979761666], [-77.09424548632748, -11.875240729691946], [-77.1260484863573, -11.820788104641217], [-77.09220786132555, -11.803574729625197], [-77.05405986128982, -11.889839979705542]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 4904.72, "DCTO": "LEY", "FECHA": "14/02/1927", "IDDIST": "150125", "IDDPTO": "15", "IDPROV": "1501", "LEY": "5675", "NOMBDEP": "LIMA", "NOMBDIST": "PUENTE PIEDRA", "NOMBPROV": "LIMA", "NOM_CAP": "PUENTE PIEDRA", "OBJECTID": 868, "SHAPE_AREA": 0.00407768561, "SHAPE_AR_1": 0.00406748082, "SHAPE_LENG": 0.39760639975, "SHAPE_LE_1": 0.38208876903, "pobreza": 22.678988, "popup": "\u003cb\u003ePUENTE PIEDRA\u003c/b\u003e\u003cbr\u003eUbigeo: 150125\u003cbr\u003ePobreza: 22.7%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.14710536137707, -11.819277354639794], [-77.18709761141463, -11.828361354648262], [-77.18552536141316, -11.788937479611565], [-77.14710536137707, -11.819277354639794]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 1746.31, "DCTO": "LEY", "FECHA": "06/02/1962", "IDDIST": "150139", "IDDPTO": "15", "IDPROV": "1501", "LEY": "13982", "NOMBDEP": "LIMA", "NOMBDIST": "SANTA ROSA", "NOMBPROV": "LIMA", "NOM_CAP": "SANTA ROSA", "OBJECTID": 877, "SHAPE_AREA": 0.0014593385, "SHAPE_AR_1": 0.00144773655, "SHAPE_LENG": 0.19718309949, "SHAPE_LE_1": 0.19696127015, "pobreza": 22.028653, "popup": "\u003cb\u003eSANTA ROSA\u003c/b\u003e\u003cbr\u003eUbigeo: 150139\u003cbr\u003ePobreza: 22.0%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-76.97608186121673, -11.685384729515196], [-76.9803358612207, -11.724424479551525], [-76.93268448617607, -11.755304479580307], [-76.89691661114259, -11.729377604556172], [-76.80486761105647, -11.755873854580864], [-76.85123773609985, -11.798149729620214], [-76.90660761115167, -11.79612397961831], [-76.94227536118507, -11.860867229678595], [-76.98795461122783, -11.897146104712366], [-77.025481986263, -11.909277979723665], [-77.05405986128982, -11.889839979705542], [-77.09220786132555, -11.803574729625197], [-77.05701361129256, -11.785820354608681], [-77.03171486126885, -11.73952347956558], [-77.02477348626233, -11.681023479511097], [-76.97608186121673, -11.685384729515196]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 35727.58, "DCTO": "-", "FECHA": "EPOCA INDEP.", "IDDIST": "150106", "IDDPTO": "15", "IDPROV": "1501", "LEY": "-", "NOMBDEP": "LIMA", "NOMBDIST": "CARABAYLLO", "NOMBPROV": "LIMA", "NOM_CAP": "CARABAYLLO", "OBJECTID": 899, "SHAPE_AREA": 0.02961259163, "SHAPE_AR_1": 0.02962468822, "SHAPE_LENG": 0.97442371634, "SHAPE_LE_1": 0.95644353428, "pobreza": 19.176021, "popup": "\u003cb\u003eCARABAYLLO\u003c/b\u003e\u003cbr\u003eUbigeo: 150106\u003cbr\u003ePobreza: 19.2%"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-77.00489061124371, -11.613472604448216], [-77.03498761127192, -11.652399854484441], [-77.02477348626233, -11.681023479511097], [-77.03171486126885, -11.73952347956558], [-77.05701361129256, -11.785820354608681], [-77.09220786132555, -11.803574729625197], [-77.1260484863573, -11.820788104641217], [-77.14710536137707, -11.819277354639794], [-77.18552536141316, -11.788937479611565], [-77.16816598639683, -11.73910935456515], [-77.19352348642064, -11.678322229508533], [-77.12388873635527, -11.655471104487281], [-77.05181061128766, -11.576134354413398], [-77.00489061124371, -11.613472604448216]]], "type": "Polygon"}, "properties": {"AREA_MINAM": 32487.24, "DCTO": "LEY", "FECHA": "29/10/1874", "IDDIST": "150102", "IDDPTO": "15", "IDPROV": "1501", "LEY": "S/N", "NOMBDEP": "LIMA", "NOMBDIST": "ANCON", "NOMBPROV": "LIMA", "NOM_CAP": "ANCON", "OBJECTID": 913, "SHAPE_AREA": 0.02684470254, "SHAPE_AR_1": 0.02692489835, "SHAPE_LENG": 0.90980856627, "SHAPE_LE_1": 0.89980389166, "pobreza": 19.246935, "popup": "\u003cb\u003eANCON\u003c/b\u003e\u003cbr\u003eUbigeo: 150102\u003cbr\u003ePobreza: 19.2%"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["NOMBDIST", "pobreza"];
+    let aliases = ["Distrito", "Pobreza %"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["popup"];
+    let aliases = ["popup"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_f9cfa8ebb8a2b9545d84fa432e9f2913.addTo(map_ad58aa9ee8856d2113889d784bbb4ff4);
+        
+    
+    var color_map_f87a351498bb39b2c8ff76c1e89bbc52 = {};
+
+    
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.color = d3.scale.threshold()
+              .domain([0.0, 0.050100200400801605, 0.10020040080160321, 0.15030060120240482, 0.20040080160320642, 0.250501002004008, 0.30060120240480964, 0.35070140280561124, 0.40080160320641284, 0.45090180360721444, 0.501002004008016, 0.5511022044088176, 0.6012024048096193, 0.6513026052104208, 0.7014028056112225, 0.751503006012024, 0.8016032064128257, 0.8517034068136272, 0.9018036072144289, 0.9519038076152304, 1.002004008016032, 1.0521042084168337, 1.1022044088176353, 1.1523046092184368, 1.2024048096192386, 1.25250501002004, 1.3026052104208417, 1.3527054108216432, 1.402805611222445, 1.4529058116232465, 1.503006012024048, 1.5531062124248498, 1.6032064128256514, 1.653306613226453, 1.7034068136272544, 1.7535070140280562, 1.8036072144288577, 1.8537074148296593, 1.9038076152304608, 1.9539078156312626, 2.004008016032064, 2.0541082164328657, 2.1042084168336674, 2.1543086172344688, 2.2044088176352705, 2.2545090180360723, 2.3046092184368736, 2.3547094188376754, 2.404809619238477, 2.4549098196392785, 2.50501002004008, 2.555110220440882, 2.6052104208416833, 2.655310621242485, 2.7054108216432864, 2.755511022044088, 2.80561122244489, 2.8557114228456912, 2.905811623246493, 2.9559118236472948, 3.006012024048096, 3.056112224448898, 3.1062124248496996, 3.156312625250501, 3.2064128256513027, 3.256513026052104, 3.306613226452906, 3.3567134268537075, 3.406813627254509, 3.4569138276553106, 3.5070140280561124, 3.5571142284569137, 3.6072144288577155, 3.6573146292585172, 3.7074148296593186, 3.7575150300601203, 3.8076152304609217, 3.8577154308617234, 3.907815631262525, 3.9579158316633265, 4.008016032064128, 4.05811623246493, 4.108216432865731, 4.158316633266533, 4.208416833667335, 4.258517034068136, 4.3086172344689375, 4.35871743486974, 4.408817635270541, 4.458917835671342, 4.509018036072145, 4.559118236472946, 4.609218436873747, 4.659318637274549, 4.709418837675351, 4.759519038076152, 4.809619238476954, 4.859719438877756, 4.909819639278557, 4.959919839679359, 5.01002004008016, 5.060120240480962, 5.110220440881764, 5.160320641282565, 5.210420841683367, 5.260521042084168, 5.31062124248497, 5.3607214428857715, 5.410821643286573, 5.460921843687375, 5.511022044088176, 5.561122244488978, 5.61122244488978, 5.661322645290581, 5.7114228456913825, 5.761523046092185, 5.811623246492986, 5.861723446893787, 5.9118236472945895, 5.961923847695391, 6.012024048096192, 6.062124248496994, 6.112224448897796, 6.162324649298597, 6.212424849699399, 6.2625250501002006, 6.312625250501002, 6.362725450901803, 6.412825651302605, 6.462925851703407, 6.513026052104208, 6.56312625250501, 6.613226452905812, 6.663326653306613, 6.713426853707415, 6.763527054108216, 6.813627254509018, 6.86372745490982, 6.913827655310621, 6.963927855711423, 7.014028056112225, 7.064128256513026, 7.114228456913827, 7.16432865731463, 7.214428857715431, 7.264529058116232, 7.3146292585170345, 7.364729458917836, 7.414829659318637, 7.4649298597194385, 7.515030060120241, 7.565130260521042, 7.615230460921843, 7.6653306613226455, 7.715430861723447, 7.765531062124248, 7.81563126252505, 7.865731462925852, 7.915831663326653, 7.965931863727455, 8.016032064128256, 8.066132264529058, 8.11623246492986, 8.16633266533066, 8.216432865731463, 8.266533066132265, 8.316633266533065, 8.366733466933868, 8.41683366733467, 8.46693386773547, 8.517034068136272, 8.567134268537075, 8.617234468937875, 8.667334669338677, 8.71743486973948, 8.76753507014028, 8.817635270541082, 8.867735470941884, 8.917835671342685, 8.967935871743487, 9.01803607214429, 9.06813627254509, 9.118236472945892, 9.168336673346694, 9.218436873747494, 9.268537074148297, 9.318637274549099, 9.3687374749499, 9.418837675350701, 9.468937875751504, 9.519038076152304, 9.569138276553106, 9.619238476953909, 9.669338677354709, 9.719438877755511, 9.769539078156313, 9.819639278557114, 9.869739478957916, 9.919839679358718, 9.969939879759519, 10.02004008016032, 10.070140280561123, 10.120240480961924, 10.170340681362726, 10.220440881763528, 10.270541082164328, 10.32064128256513, 10.370741482965931, 10.420841683366733, 10.470941883767535, 10.521042084168336, 10.571142284569138, 10.62124248496994, 10.67134268537074, 10.721442885771543, 10.771543086172345, 10.821643286573146, 10.871743486973948, 10.92184368737475, 10.97194388777555, 11.022044088176353, 11.072144288577155, 11.122244488977955, 11.172344689378757, 11.22244488977956, 11.27254509018036, 11.322645290581162, 11.372745490981965, 11.422845691382765, 11.472945891783567, 11.52304609218437, 11.57314629258517, 11.623246492985972, 11.673346693386774, 11.723446893787575, 11.773547094188377, 11.823647294589179, 11.87374749498998, 11.923847695390782, 11.973947895791584, 12.024048096192384, 12.074148296593187, 12.124248496993989, 12.17434869739479, 12.224448897795591, 12.274549098196394, 12.324649298597194, 12.374749498997996, 12.424849699398798, 12.474949899799599, 12.525050100200401, 12.575150300601202, 12.625250501002004, 12.675350701402806, 12.725450901803606, 12.775551102204409, 12.82565130260521, 12.875751503006011, 12.925851703406813, 12.975951903807616, 13.026052104208416, 13.076152304609218, 13.12625250501002, 13.176352705410821, 13.226452905811623, 13.276553106212425, 13.326653306613226, 13.376753507014028, 13.42685370741483, 13.47695390781563, 13.527054108216433, 13.577154308617235, 13.627254509018035, 13.677354709418838, 13.72745490981964, 13.77755511022044, 13.827655310621243, 13.877755511022045, 13.927855711422845, 13.977955911823647, 14.02805611222445, 14.07815631262525, 14.128256513026052, 14.178356713426854, 14.228456913827655, 14.278557114228457, 14.32865731462926, 14.37875751503006, 14.428857715430862, 14.478957915831664, 14.529058116232465, 14.579158316633267, 14.629258517034069, 14.67935871743487, 14.729458917835672, 14.779559118236472, 14.829659318637274, 14.879759519038076, 14.929859719438877, 14.97995991983968, 15.030060120240481, 15.080160320641282, 15.130260521042084, 15.180360721442886, 15.230460921843687, 15.280561122244489, 15.330661322645291, 15.380761523046091, 15.430861723446894, 15.480961923847696, 15.531062124248496, 15.581162324649299, 15.6312625250501, 15.681362725450901, 15.731462925851703, 15.781563126252506, 15.831663326653306, 15.881763527054108, 15.93186372745491, 15.98196392785571, 16.03206412825651, 16.082164328657313, 16.132264529058116, 16.182364729458918, 16.23246492985972, 16.282565130260522, 16.33266533066132, 16.382765531062123, 16.432865731462925, 16.482965931863728, 16.53306613226453, 16.583166332665332, 16.63326653306613, 16.683366733466933, 16.733466933867735, 16.783567134268537, 16.83366733466934, 16.88376753507014, 16.93386773547094, 16.983967935871743, 17.034068136272545, 17.084168336673347, 17.13426853707415, 17.18436873747495, 17.23446893787575, 17.284569138276552, 17.334669338677354, 17.384769539078157, 17.43486973947896, 17.48496993987976, 17.53507014028056, 17.585170340681362, 17.635270541082164, 17.685370741482966, 17.73547094188377, 17.78557114228457, 17.83567134268537, 17.88577154308617, 17.935871743486974, 17.985971943887776, 18.03607214428858, 18.08617234468938, 18.13627254509018, 18.18637274549098, 18.236472945891784, 18.286573146292586, 18.336673346693388, 18.386773547094187, 18.43687374749499, 18.48697394789579, 18.537074148296593, 18.587174348697395, 18.637274549098198, 18.687374749498996, 18.7374749498998, 18.7875751503006, 18.837675350701403, 18.887775551102205, 18.937875751503007, 18.987975951903806, 19.03807615230461, 19.08817635270541, 19.138276553106213, 19.188376753507015, 19.238476953907817, 19.288577154308616, 19.338677354709418, 19.38877755511022, 19.438877755511022, 19.488977955911825, 19.539078156312627, 19.589178356713425, 19.639278557114228, 19.68937875751503, 19.739478957915832, 19.789579158316634, 19.839679358717436, 19.889779559118235, 19.939879759519037, 19.98997995991984, 20.04008016032064, 20.090180360721444, 20.140280561122246, 20.190380761523045, 20.240480961923847, 20.29058116232465, 20.34068136272545, 20.390781563126254, 20.440881763527056, 20.490981963927855, 20.541082164328657, 20.59118236472946, 20.64128256513026, 20.691382765531063, 20.741482965931862, 20.791583166332664, 20.841683366733466, 20.89178356713427, 20.94188376753507, 20.991983967935873, 21.04208416833667, 21.092184368737474, 21.142284569138276, 21.19238476953908, 21.24248496993988, 21.292585170340683, 21.34268537074148, 21.392785571142284, 21.442885771543086, 21.492985971943888, 21.54308617234469, 21.593186372745492, 21.64328657314629, 21.693386773547093, 21.743486973947896, 21.793587174348698, 21.8436873747495, 21.893787575150302, 21.9438877755511, 21.993987975951903, 22.044088176352705, 22.094188376753507, 22.14428857715431, 22.194388777555112, 22.24448897795591, 22.294589178356713, 22.344689378757515, 22.394789579158317, 22.44488977955912, 22.49498997995992, 22.54509018036072, 22.595190380761522, 22.645290581162325, 22.695390781563127, 22.74549098196393, 22.795591182364728, 22.84569138276553, 22.895791583166332, 22.945891783567134, 22.995991983967937, 23.04609218436874, 23.096192384769537, 23.14629258517034, 23.196392785571142, 23.246492985971944, 23.296593186372746, 23.34669338677355, 23.396793587174347, 23.44689378757515, 23.49699398797595, 23.547094188376754, 23.597194388777556, 23.647294589178358, 23.697394789579157, 23.74749498997996, 23.79759519038076, 23.847695390781563, 23.897795591182366, 23.947895791583168, 23.997995991983966, 24.04809619238477, 24.09819639278557, 24.148296593186373, 24.198396793587175, 24.248496993987978, 24.298597194388776, 24.34869739478958, 24.39879759519038, 24.448897795591183, 24.498997995991985, 24.549098196392787, 24.599198396793586, 24.649298597194388, 24.69939879759519, 24.749498997995993, 24.799599198396795, 24.849699398797597, 24.899799599198396, 24.949899799599198, 25.0])
+              .range(['#ffffccff', '#ffffccff', '#ffffcbff', '#ffffcaff', '#fffec9ff', '#fffec9ff', '#fffec8ff', '#fffdc7ff', '#fffdc7ff', '#fffdc6ff', '#fffdc5ff', '#fffcc5ff', '#fffcc4ff', '#fffcc3ff', '#fffbc2ff', '#fffbc2ff', '#fffbc1ff', '#fffbc0ff', '#fffac0ff', '#fffabfff', '#fffabeff', '#fff9bdff', '#fff9bdff', '#fff9bcff', '#fff9bbff', '#fff8bbff', '#fff8baff', '#fff8b9ff', '#fff7b8ff', '#fff7b8ff', '#fff7b7ff', '#fff7b6ff', '#fff6b6ff', '#fff6b5ff', '#fff6b4ff', '#fff5b4ff', '#fff5b3ff', '#fff5b2ff', '#fff4b1ff', '#fff4b1ff', '#fff4b0ff', '#fff4afff', '#fff3afff', '#fff3aeff', '#fff3adff', '#fff2acff', '#fff2acff', '#fff2abff', '#fff2aaff', '#fff1aaff', '#fff1a9ff', '#fff1a8ff', '#fff0a7ff', '#fff0a7ff', '#fff0a6ff', '#fff0a5ff', '#ffefa5ff', '#ffefa4ff', '#ffefa3ff', '#ffeea3ff', '#ffeea2ff', '#ffeea1ff', '#ffeea0ff', '#ffeda0ff', '#ffed9fff', '#ffed9eff', '#ffec9eff', '#ffec9dff', '#ffec9cff', '#ffeb9cff', '#ffeb9bff', '#ffeb9aff', '#ffea9aff', '#ffea99ff', '#ffea98ff', '#ffe998ff', '#ffe997ff', '#ffe996ff', '#ffe896ff', '#ffe895ff', '#ffe894ff', '#ffe794ff', '#ffe793ff', '#ffe792ff', '#ffe692ff', '#ffe691ff', '#ffe690ff', '#ffe68fff', '#ffe58fff', '#ffe58eff', '#ffe58dff', '#ffe48dff', '#ffe48cff', '#ffe48bff', '#ffe38bff', '#ffe38aff', '#ffe389ff', '#ffe289ff', '#ffe288ff', '#ffe287ff', '#ffe187ff', '#ffe186ff', '#ffe185ff', '#ffe085ff', '#ffe084ff', '#ffe083ff', '#ffdf83ff', '#ffdf82ff', '#ffdf81ff', '#ffde81ff', '#ffde80ff', '#ffde7fff', '#ffdd7fff', '#ffdd7eff', '#ffdd7dff', '#ffdc7dff', '#ffdc7cff', '#ffdc7bff', '#ffdc7bff', '#ffdb7aff', '#ffdb79ff', '#ffdb78ff', '#ffda78ff', '#ffda77ff', '#ffda76ff', '#fed976ff', '#fed975ff', '#fed874ff', '#fed774ff', '#fed773ff', '#fed672ff', '#fed572ff', '#fed571ff', '#fed470ff', '#fed470ff', '#fed36fff', '#fed26eff', '#fed26eff', '#fed16dff', '#fed06cff', '#fed06cff', '#fecf6bff', '#fecf6aff', '#fece6aff', '#fecd69ff', '#fecd68ff', '#fecc68ff', '#fecb67ff', '#fecb66ff', '#feca66ff', '#feca65ff', '#fec964ff', '#fec864ff', '#fec863ff', '#fec762ff', '#fec662ff', '#fec661ff', '#fec560ff', '#fec45fff', '#fec45fff', '#fec35eff', '#fec35dff', '#fec25dff', '#fec15cff', '#fec15bff', '#fec05bff', '#febf5aff', '#febf59ff', '#febe59ff', '#febe58ff', '#febd57ff', '#febc57ff', '#febc56ff', '#febb55ff', '#feba55ff', '#feba54ff', '#feb953ff', '#feb953ff', '#feb852ff', '#feb751ff', '#feb751ff', '#feb650ff', '#feb54fff', '#feb54fff', '#feb44eff', '#feb44dff', '#feb34dff', '#feb24cff', '#feb24cff', '#feb14bff', '#feb04bff', '#feb04bff', '#feaf4bff', '#feaf4aff', '#feae4aff', '#feae4aff', '#fead4aff', '#feac49ff', '#feac49ff', '#feab49ff', '#feab48ff', '#feaa48ff', '#fea948ff', '#fea948ff', '#fea847ff', '#fea847ff', '#fea747ff', '#fea647ff', '#fea646ff', '#fea546ff', '#fea546ff', '#fea446ff', '#fea345ff', '#fea345ff', '#fea245ff', '#fea245ff', '#fea144ff', '#fea044ff', '#fea044ff', '#fe9f44ff', '#fe9f43ff', '#fe9e43ff', '#fe9d43ff', '#fe9d43ff', '#fe9c42ff', '#fe9c42ff', '#fe9b42ff', '#fe9a42ff', '#fe9a41ff', '#fe9941ff', '#fe9941ff', '#fe9840ff', '#fe9740ff', '#fe9740ff', '#fe9640ff', '#fe963fff', '#fe953fff', '#fe943fff', '#fe943fff', '#fe933eff', '#fe933eff', '#fe923eff', '#fe923eff', '#fe913dff', '#fe903dff', '#fe903dff', '#fe8f3dff', '#fe8f3cff', '#fe8e3cff', '#fe8d3cff', '#fd8d3cff', '#fd8c3bff', '#fd8b3bff', '#fd8a3bff', '#fd883aff', '#fd873aff', '#fd863aff', '#fd853aff', '#fd8439ff', '#fd8339ff', '#fd8239ff', '#fd8138ff', '#fd8038ff', '#fd7f38ff', '#fd7e38ff', '#fd7d37ff', '#fd7c37ff', '#fd7b37ff', '#fd7a36ff', '#fd7936ff', '#fd7836ff', '#fd7736ff', '#fd7635ff', '#fd7535ff', '#fd7435ff', '#fd7334ff', '#fd7234ff', '#fd7134ff', '#fd7033ff', '#fd6f33ff', '#fd6e33ff', '#fd6d33ff', '#fd6c32ff', '#fd6b32ff', '#fd6a32ff', '#fd6931ff', '#fd6831ff', '#fd6731ff', '#fd6631ff', '#fd6530ff', '#fd6430ff', '#fd6330ff', '#fd622fff', '#fd612fff', '#fd602fff', '#fd5f2fff', '#fd5e2eff', '#fd5d2eff', '#fd5c2eff', '#fd5b2dff', '#fd5a2dff', '#fd592dff', '#fd582dff', '#fd572cff', '#fd562cff', '#fd552cff', '#fd542bff', '#fd532bff', '#fd522bff', '#fd512aff', '#fd502aff', '#fd4f2aff', '#fc4e2aff', '#fc4d29ff', '#fc4c29ff', '#fb4b29ff', '#fb4a29ff', '#fa4a29ff', '#fa4928ff', '#fa4828ff', '#f94728ff', '#f94628ff', '#f84527ff', '#f84427ff', '#f84427ff', '#f74327ff', '#f74226ff', '#f64126ff', '#f64026ff', '#f63f26ff', '#f53f26ff', '#f53e25ff', '#f43d25ff', '#f43c25ff', '#f43b25ff', '#f33a24ff', '#f33a24ff', '#f23924ff', '#f23824ff', '#f23724ff', '#f13623ff', '#f13523ff', '#f03523ff', '#f03423ff', '#f03322ff', '#ef3222ff', '#ef3122ff', '#ee3022ff', '#ee3022ff', '#ee2f21ff', '#ed2e21ff', '#ed2d21ff', '#ec2c21ff', '#ec2b20ff', '#ec2b20ff', '#eb2a20ff', '#eb2920ff', '#ea281fff', '#ea271fff', '#ea261fff', '#e9261fff', '#e9251fff', '#e8241eff', '#e8231eff', '#e8221eff', '#e7211eff', '#e7211dff', '#e6201dff', '#e61f1dff', '#e61e1dff', '#e51d1dff', '#e51c1cff', '#e41b1cff', '#e41b1cff', '#e31a1cff', '#e3191cff', '#e2191cff', '#e2181cff', '#e1181cff', '#e0181cff', '#e0171dff', '#df171dff', '#df161dff', '#de161dff', '#dd161dff', '#dd151dff', '#dc151eff', '#dc141eff', '#db141eff', '#da131eff', '#da131eff', '#d9131eff', '#d9121eff', '#d8121fff', '#d7111fff', '#d7111fff', '#d6111fff', '#d5101fff', '#d5101fff', '#d40f20ff', '#d40f20ff', '#d30e20ff', '#d20e20ff', '#d20e20ff', '#d10d20ff', '#d10d21ff', '#d00c21ff', '#cf0c21ff', '#cf0b21ff', '#ce0b21ff', '#ce0b21ff', '#cd0a22ff', '#cc0a22ff', '#cc0922ff', '#cb0922ff', '#ca0922ff', '#ca0822ff', '#c90822ff', '#c90723ff', '#c80723ff', '#c70623ff', '#c70623ff', '#c60623ff', '#c60523ff', '#c50524ff', '#c40424ff', '#c40424ff', '#c30424ff', '#c30324ff', '#c20324ff', '#c10225ff', '#c10225ff', '#c00125ff', '#bf0125ff', '#bf0125ff', '#be0025ff', '#be0026ff', '#bd0026ff', '#bc0026ff', '#bb0026ff', '#ba0026ff', '#b90026ff', '#b80026ff', '#b70026ff', '#b60026ff', '#b50026ff', '#b40026ff', '#b30026ff', '#b20026ff', '#b10026ff', '#b00026ff', '#af0026ff', '#ae0026ff', '#ad0026ff', '#ac0026ff', '#ab0026ff', '#aa0026ff', '#a90026ff', '#a80026ff', '#a70026ff', '#a60026ff', '#a50026ff', '#a40026ff', '#a30026ff', '#a20026ff', '#a10026ff', '#a00026ff', '#9f0026ff', '#9e0026ff', '#9d0026ff', '#9c0026ff', '#9b0026ff', '#9b0026ff', '#9a0026ff', '#990026ff', '#980026ff', '#970026ff', '#960026ff', '#950026ff', '#940026ff', '#930026ff', '#920026ff', '#910026ff', '#900026ff', '#8f0026ff', '#8e0026ff', '#8d0026ff', '#8c0026ff', '#8b0026ff', '#8a0026ff', '#890026ff', '#880026ff', '#870026ff', '#860026ff', '#850026ff', '#840026ff', '#830026ff', '#820026ff', '#810026ff', '#800026ff']);
+    
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.x = d3.scale.linear()
+              .domain([0.0, 25.0])
+              .range([0, 450 - 50]);
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.legend = L.control({position: 'topright'});
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.legend.addTo(map_ad58aa9ee8856d2113889d784bbb4ff4);
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.xAxis = d3.svg.axis()
+        .scale(color_map_f87a351498bb39b2c8ff76c1e89bbc52.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 3.125, 6.25, 9.375, 12.5, 15.625, 18.75, 21.875, 25.0]);
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.g = color_map_f87a351498bb39b2c8ff76c1e89bbc52.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.g.selectAll("rect")
+        .data(color_map_f87a351498bb39b2c8ff76c1e89bbc52.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_f87a351498bb39b2c8ff76c1e89bbc52.x(color_map_f87a351498bb39b2c8ff76c1e89bbc52.color.domain()[i - 1]) : color_map_f87a351498bb39b2c8ff76c1e89bbc52.x.range()[0],
+            x1: i < color_map_f87a351498bb39b2c8ff76c1e89bbc52.color.domain().length ? color_map_f87a351498bb39b2c8ff76c1e89bbc52.x(color_map_f87a351498bb39b2c8ff76c1e89bbc52.color.domain()[i]) : color_map_f87a351498bb39b2c8ff76c1e89bbc52.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_f87a351498bb39b2c8ff76c1e89bbc52.g.call(color_map_f87a351498bb39b2c8ff76c1e89bbc52.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Pobreza monetaria (%, midpoint IC95) \u2014 INEI 2018");
+</script>
+</html>

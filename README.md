@@ -21,16 +21,41 @@
 
 ---
 
-## Resultados esperados (placeholder — completar tras corrida)
+## Estado actual
+
+| Componente | Estado |
+|---|:--:|
+| Etiquetas INEI 2018 (1.873 distritos Perú + 43 Lima) | ✅ |
+| Pipeline ML validado vía smoke test (MAE 4.83, R² 0.602, AUC 0.928 sobre sintético) | ✅ |
+| Notebook de exploración Lima ([abrir](notebooks/01_explore_lima.ipynb)) | ✅ |
+| Choropleth interactivo Lima ([HTML](results/figures/05_choropleth_lima.html)) | ✅ |
+| Descarga Sentinel-2 vía Earth Engine | Pendiente |
+| Features distritales reales | Pendiente |
+| XGBoost entrenado con datos reales | Pendiente |
+| ResNet18 fine-tuned | Pendiente |
+
+## Resultados esperados (a completar tras corrida con datos reales)
 
 | Modelo | MAE (pp) | R² | Accuracy binaria | AUC |
 |---|---:|---:|---:|---:|
+| Smoke test (datos sintéticos, sanity check) | 4.83 | 0.602 | 0.870 | 0.928 |
 | Baseline media nacional | TBD | TBD | TBD | TBD |
 | ELL replicado (Elbers-Lanjouw-Lanjouw 2003) | TBD | TBD | TBD | TBD |
-| **XGBoost sobre features** | TBD | TBD | TBD | TBD |
+| **XGBoost sobre features Sentinel-2** | TBD | TBD | TBD | TBD |
 | **ResNet18 fine-tuned** | TBD | TBD | TBD | TBD |
 
 Métrica clave: error absoluto medio del porcentaje de pobreza monetaria distrital. Meta: <5 pp en Lima Metropolitana (área más densa y mejor mapeada del país).
+
+## Hallazgos de la exploración inicial
+
+A partir del Mapa de Pobreza INEI 2018 (43 distritos de Lima Metropolitana), el [notebook de exploración](notebooks/01_explore_lima.ipynb) muestra:
+
+- **Mediana de pobreza monetaria en Lima:** 11.4 % (vs 34.3 % nacional)
+- **6 distritos pobres** (>20 % headcount): Pucusana 23.7 %, Puente Piedra 22.7 %, Santa Rosa 22.0 %, Independencia 20.6 %, Villa El Salvador 20.2 %, Pachacámac ~24 %
+- **5 distritos casi sin pobreza** (<1 %): San Isidro 0.06, Miraflores 0.09, San Borja 0.46, Jesús María 0.52, Pueblo Libre 0.78
+- **Ancho promedio del IC95 en Lima:** 6.0 pp (vs 19.4 pp nacional — refleja mejor cobertura ENAHO en zona urbana)
+
+La distribución espacial confirma el patrón conocido: cono sur y cono norte concentran la pobreza, el corredor financiero central la elimina prácticamente.
 
 ---
 
