@@ -46,6 +46,22 @@
 
 Métrica clave: error absoluto medio del porcentaje de pobreza monetaria distrital. Meta: <5 pp en Lima Metropolitana (área más densa y mejor mapeada del país).
 
+## Experimento cero — Relative Wealth Index de Meta vs. INEI 2018
+
+Antes de invertir en la arquitectura pesada, validamos el [Relative Wealth Index de Meta](https://data.humdata.org/dataset/relative-wealth-index) (Chi et al., 2022, *PNAS*) contra el Mapa de Pobreza Distrital INEI 2018 en Lima Metropolitana. Es el "piso de desempeño" que PERÚ-NOWCAST debe superar.
+
+| Métrica | Valor |
+|---|---|
+| Distritos analizados | 38 (Lima Metropolitana) |
+| Celdas RWI (~2,4 km) usadas | 319 |
+| Correlación de Pearson (RWI vs. pobreza) | **−0,529** (p = 6·10⁻⁴) |
+| Correlación de Spearman | **−0,564** (p = 2·10⁻⁴) |
+| Varianza explicada (R²) | ~0,28 |
+
+**Lectura:** el RWI ya captura señal de pobreza distrital (correlación negativa fuerte y significativa), pero deja **~72 % de varianza sin explicar** — margen amplio para que la fusión multimodal de PERÚ-NOWCAST mejore. Reproducir: `python notebooks/06_experimento_cero_rwi.py`.
+
+![Experimento cero: RWI vs pobreza INEI 2018](results/figures/08_experimento_cero_rwi.png)
+
 ## Hallazgos de la exploración inicial
 
 A partir del Mapa de Pobreza INEI 2018 (43 distritos de Lima Metropolitana), el [notebook de exploración](notebooks/01_explore_lima.ipynb) muestra:

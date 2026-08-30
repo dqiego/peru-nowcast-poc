@@ -1,0 +1,10 @@
+{
+  "experiment": "zero_rwi_vs_inei2018_lima",
+  "n_districts": 38,
+  "n_rwi_cells_lima": 319,
+  "pearson_r": -0.5291190274874228,
+  "pearson_p": 0.0006365587225537544,
+  "spearman_rho": -0.5636284057336689,
+  "spearman_p": 0.0002289288000327566,
+  "interpretation": "RWI de Meta como piso de desempeno para poverty mapping en Peru"
+}
