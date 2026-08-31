@@ -1,6 +1,8 @@
-"""Genera diagrama de la arquitectura multimodal de PERÚ-NOWCAST.
+"""Diagrama de flujo de PERÚ-NOWCAST, en estilo académico sobrio.
 
-Usa matplotlib con patches (sin graphviz dependency) para mantener el stack mínimo.
+Tres fuentes de datos -> modelo de integración -> estimaciones con incertidumbre.
+Paleta gris + un acento azul, cajas rectangulares limpias, flechas rectas.
+
 Output: results/figures/06_architecture.png + .svg
 """
 
@@ -9,133 +11,94 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from matplotlib.patches import Rectangle
+from matplotlib.patches import FancyArrowPatch, Rectangle
 
 FIG_DIR = Path("results/figures")
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-
-def box(ax, x, y, w, h, text, color="#3498db", text_color="white", fontsize=10, fontweight="normal"):
-    p = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle="round,pad=0.05",
-        linewidth=1.2,
-        edgecolor="black",
-        facecolor=color,
-        alpha=0.85,
-    )
-    ax.add_patch(p)
-    ax.text(x + w / 2, y + h / 2, text,
-            ha="center", va="center", color=text_color,
-            fontsize=fontsize, fontweight=fontweight, wrap=True)
+# Paleta sobria
+INK = "#1a1a1a"
+GRAY_FILL = "#f2f2f2"
+GRAY_EDGE = "#666666"
+ACCENT = "#2c5f8a"
+ACCENT_FILL = "#e8f0f7"
 
 
-def arrow(ax, x1, y1, x2, y2, color="black"):
-    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2),
-                                  arrowstyle="-|>", mutation_scale=14,
-                                  color=color, linewidth=1.4))
+def box(ax, x, y, w, h, lines, fill=GRAY_FILL, edge=GRAY_EDGE, bold_first=True, fontsize=9):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor=fill, edgecolor=edge, linewidth=1.1))
+    cx = x + w / 2
+    n = len(lines)
+    for i, ln in enumerate(lines):
+        yy = y + h - (h / (n + 1)) * (i + 1)
+        weight = "bold" if (i == 0 and bold_first) else "normal"
+        size = fontsize + 0.5 if (i == 0 and bold_first) else fontsize - 0.5
+        ax.text(cx, yy, ln, ha="center", va="center", color=INK,
+                fontsize=size, fontweight=weight)
+
+
+def arrow(ax, x1, y1, x2, y2, color=GRAY_EDGE):
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+                                 mutation_scale=13, color=color, linewidth=1.3,
+                                 shrinkA=2, shrinkB=2))
 
 
 def main() -> None:
-    fig, ax = plt.subplots(figsize=(13, 9))
+    fig, ax = plt.subplots(figsize=(9.5, 6.2))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
-    ax.set_aspect("equal")
     ax.axis("off")
 
-    # === Title ===
-    ax.text(50, 96, "Arquitectura multimodal — PERÚ-NOWCAST", ha="center", fontsize=15, fontweight="bold")
-    ax.text(50, 92.5, "Cross-attention sobre 3 torres → cabeza multitarea con incertidumbre conformal",
-            ha="center", fontsize=10, style="italic", color="#555")
-
-    # === Capa de datos (inputs) — fila inferior ===
-    y_input = 8
-    h_input = 8
-    inputs = [
-        (2, "Sentinel-2\nL2A 10m", "#1abc9c"),
-        (14, "Landsat-9\n30m", "#1abc9c"),
-        (26, "VIIRS nocturna\n500m", "#1abc9c"),
-        (40, "CDR telefonía\n(ε-DP)", "#e67e22"),
-        (52, "Antenas\n+ red móvil", "#e67e22"),
-        (66, "SISFOH\nMIDIS", "#9b59b6"),
-        (78, "SIS\nMINSA", "#9b59b6"),
-        (90, "SIAGIE\nMINEDU", "#9b59b6"),
+    # --- Nivel 1: fuentes de datos (tres cajas) ---
+    y_src, h_src = 74, 16
+    sources = [
+        (3, ["Imágenes satelitales", "Sentinel-2, Landsat,", "luces nocturnas"]),
+        (37, ["Datos de movilidad", "agregados", "(telefonía / mapas)"]),
+        (71, ["Registros administrativos", "SISFOH, salud, educación,", "Censo y ENAHO"]),
     ]
-    for x, label, color in inputs:
-        box(ax, x, y_input, 10, h_input, label, color=color, fontsize=8)
+    for x, lines in sources:
+        box(ax, x, y_src, 26, h_src, lines)
 
-    # === Torres pre-procesamiento ===
-    y_tower = 28
-    h_tower = 11
-    towers = [
-        (5, 30, "Vision Tower\nSatMAE / Clay v1\nfine-tuned\n(Sentinel-1 SAR fallback)", "#16a085"),
-        (40, 24, "Graph Tower\nGNN sobre red\nantenas-distrito", "#d35400"),
-        (70, 30, "Tabular Tower\nTabTransformer\nfeatures admin + censales", "#8e44ad"),
+    # --- Nivel 2: integración ---
+    y_mid, h_mid = 48, 14
+    box(ax, 20, y_mid, 60, h_mid,
+        ["Modelo de integración multimodal",
+         "aprende una representación común de cada área",
+         "a partir de las tres fuentes de datos"],
+        fill=ACCENT_FILL, edge=ACCENT)
+
+    src_targets = [30, 50, 70]  # puntos de entrada al bloque central
+    for (x, _), tx in zip(sources, src_targets):
+        arrow(ax, x + 13, y_src, tx, y_mid + h_mid, color=GRAY_EDGE)
+
+    # --- Nivel 3: salidas (tres cajas) ---
+    y_out, h_out = 22, 15
+    outputs = [
+        (3, ["Pobreza monetaria", "(% de población pobre", "y brecha de pobreza)"]),
+        (37, ["Pobreza multidimensional", "por dimensión: salud,", "educación, vivienda"]),
+        (71, ["Rango de incertidumbre", "por cada área", "(nivel de confianza)"]),
     ]
-    for x, w, label, color in towers:
-        box(ax, x, y_tower, w, h_tower, label, color=color, fontsize=9)
+    for x, lines in outputs:
+        box(ax, x, y_out, 26, h_out, lines, edge=ACCENT)
+        arrow(ax, 50, y_mid, x + 13, y_out + h_out, color=ACCENT)
 
-    # Inputs → towers
-    for x_in, _, _ in inputs[:3]:
-        arrow(ax, x_in + 5, y_input + h_input, 20, y_tower)
-    for x_in, _, _ in inputs[3:5]:
-        arrow(ax, x_in + 5, y_input + h_input, 52, y_tower)
-    for x_in, _, _ in inputs[5:]:
-        arrow(ax, x_in + 5, y_input + h_input, 80, y_tower)
+    # --- Producto final ---
+    box(ax, 22, 2, 56, 12,
+        ["Mapa de pobreza de alta resolución",
+         "manzana en zonas urbanas · centro poblado en zonas rurales",
+         "actualización anual, con pilotos de mayor frecuencia"],
+        fill="#eef6ee", edge="#3a7d44")
+    for x, _ in outputs:
+        arrow(ax, x + 13, y_out, 50, 14, color="#3a7d44")
 
-    # === Backbone Perceiver IO ===
-    y_back = 50
-    h_back = 9
-    box(ax, 20, y_back, 60, h_back, "Multimodal Backbone — Perceiver IO\n(cross-attention sobre latent array de tamaño fijo)",
-        color="#2c3e50", fontsize=11, fontweight="bold")
-
-    for x_t, w_t, _, _ in towers:
-        arrow(ax, x_t + w_t / 2, y_tower + h_tower, x_t + w_t / 2, y_back)
-
-    # === Multi-task head ===
-    y_head = 67
-    h_head = 8
-    heads = [
-        (4, "FGT0 binario\n(pobre / no pobre)", "#c0392b"),
-        (24, "Gasto per cápita\ncontinuo + FGT1/2", "#e74c3c"),
-        (44, "IPM Alkire-Foster\nmodular (5 dim, 15 ind)", "#3498db"),
-        (66, "Causal head (DML)\n+ Conformal CI 90%", "#2980b9"),
-    ]
-    for x, label, color in heads:
-        box(ax, x, y_head, 20, h_head, label, color=color, fontsize=9)
-        arrow(ax, x + 10, y_back + h_back, x + 10, y_head)
-
-    # === Output ===
-    y_out = 81
-    h_out = 6
-    box(ax, 15, y_out, 70, h_out,
-        "Mapa mensual de pobreza por manzana\n+ intervalos conformal · Lima → todo Perú",
-        color="#27ae60", fontsize=11, fontweight="bold")
-    for x, _, _ in heads:
-        arrow(ax, x + 10, y_head + h_head, 50, y_out)
-
-    # === Leyenda ===
-    legend_y = 1
-    legend = [
-        ("Visión/RS (Copernicus, NASA)", "#1abc9c"),
-        ("Telefonía móvil (CDR)", "#e67e22"),
-        ("Registros administrativos", "#9b59b6"),
-        ("Foundation models", "#2c3e50"),
-        ("Multi-task heads", "#c0392b"),
-        ("Output público", "#27ae60"),
-    ]
-    for i, (label, color) in enumerate(legend):
-        x = 2 + i * 16
-        ax.add_patch(Rectangle((x, legend_y), 1.5, 1.5, color=color))
-        ax.text(x + 2, legend_y + 0.8, label, fontsize=7, va="center")
+    ax.text(50, 96, "PERÚ-NOWCAST: flujo del sistema", ha="center",
+            fontsize=13, fontweight="bold", color=INK)
 
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "06_architecture.png", dpi=200, bbox_inches="tight")
-    plt.savefig(FIG_DIR / "06_architecture.svg", bbox_inches="tight")
+    plt.savefig(FIG_DIR / "06_architecture.png", dpi=200, bbox_inches="tight",
+                facecolor="white")
+    plt.savefig(FIG_DIR / "06_architecture.svg", bbox_inches="tight", facecolor="white")
     plt.close()
     print(f"[OK] {FIG_DIR}/06_architecture.png")
-    print(f"[OK] {FIG_DIR}/06_architecture.svg")
 
 
 if __name__ == "__main__":
